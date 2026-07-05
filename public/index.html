@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FreeSpace v3 — Disk Usage Analyzer</title>
+  <link rel="stylesheet" href="/styles.css?v=5" />
+  <script src="/vendor/d3.min.js?v=5"></script>
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar">
+      <header class="sidebar-header">
+        <div class="logo">
+          <span class="logo-dot"></span>
+          <span class="logo-text">FreeSpace</span>
+        </div>
+        <div class="subtitle" id="hostname">…</div>
+      </header>
+
+      <div class="admin-banner" id="admin-banner" hidden>
+        <div class="admin-title">⚠ Not running as admin</div>
+        <div class="admin-body">Some system directories (e.g. <code>C:\Program Files</code>) won't appear. To see them, relaunch in an elevated shell:</div>
+        <div class="admin-cmd-row">
+          <code id="admin-cmd" class="admin-cmd">cd /d E:\freespace &amp;&amp; npm start</code>
+          <button id="btn-copy-cmd" class="btn small">Copy</button>
+        </div>
+        <div class="admin-hint">Right-click your terminal → <em>Run as administrator</em> → paste the command.</div>
+      </div>
+
+      <section class="sidebar-section">
+        <h3>Drives</h3>
+        <ul class="drive-list" id="drive-list">
+          <li class="muted">Loading…</li>
+        </ul>
+      </section>
+
+      <section class="sidebar-section">
+        <h3>Path</h3>
+        <nav class="breadcrumb" id="breadcrumb" aria-label="Path">
+          <span class="muted">No path selected</span>
+        </nav>
+        <div class="path-actions">
+          <button id="btn-up" class="btn small" title="Go to parent directory" disabled>↑ Up</button>
+          <button id="btn-home" class="btn small" title="Go to drive root" disabled>⤴ Root</button>
+        </div>
+      </section>
+
+      <section class="sidebar-section">
+        <h3>Scan</h3>
+        <label class="row">
+          <span>Depth</span>
+          <input id="depth" type="number" min="0" max="6" value="1" />
+        </label>
+        <label class="row">
+          <span>Top N</span>
+          <input id="topn" type="number" min="10" max="2000" value="200" />
+        </label>
+        <label class="row">
+          <span>Palette</span>
+          <select id="palette">
+            <option value="tableau10">Tableau</option>
+            <option value="viridis">Viridis</option>
+            <option value="turbo">Turbo</option>
+            <option value="magma">Magma</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="sidebar-section">
+        <h3>Selection</h3>
+        <div id="selection" class="selection">
+          <div class="muted">Click a block to inspect</div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- ============ Main ============ -->
+    <main class="main">
+      <div class="topbar">
+        <div class="status" id="status">Select a drive to begin.</div>
+        <div class="actions">
+          <button id="btn-refresh" class="btn">Refresh</button>
+        </div>
+      </div>
+
+      <div class="treemap-wrap" id="treemap-wrap">
+        <svg id="treemap" role="img" aria-label="Disk usage treemap"></svg>
+        <div class="empty" id="empty">
+          <div class="empty-emoji">📊</div>
+          <div class="empty-title">No data yet</div>
+          <div class="empty-hint">Pick a drive on the left to start.</div>
+        </div>
+      </div>
+
+      <footer class="legend" id="legend"></footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script type="module" src="/app.js?v=5"></script>
+</body>
+</html>
